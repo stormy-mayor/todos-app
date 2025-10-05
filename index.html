@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>To-do app</title>
+</head>
+
+<body>
+    <main>
+        <section>
+            <input type="text" placeholder="Enter todos" id="todo-input">
+            <button id="add-btn">Add</button>
+        </section>
+        <section>
+            <p style="font-size: 1.2rem; font-weight: bold; font-style: italic; color: rgb(245, 234, 234);">Todo
+                List📜📖</p>
+            <ol class="List" id="todo-list"></ol>
+        </section>
+        <div style="text-align: center; color: white;">
+            <h6>Developed by <strong>Mayor</strong></h6>
+            <h6>Coached by MR Adepoju</h6>
+        </div>
+    </main>
+    <script>
+        const input = document.getElementById('todo-input');
+        const addButton = document.getElementById('add-btn');
+        const todoList = document.getElementById('todo-list');
+
+        // Load todos from localStorage or start with empty array
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        // Render todos initially
+        renderTodos();
+
+        addButton.addEventListener('click', () => {
+            const todoText = input.value.trim();
+            if (todoText) {
+                todos.push(todoText);
+                input.value = '';
+                saveTodos();   // Save updated todos to localStorage
+                renderTodos();
+            }
+        });
+
+        function saveTodos() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        function renderTodos() {
+            todoList.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.textContent = todo;
+                todoList.appendChild(li);
+            });
+        }
+
+
+    </script>
+
+</body>
+
+</html>
